@@ -36,9 +36,11 @@ OpenCode Go 套餐的 DeepSeek Harness 插件：**自动同步模型目录**，�
    git clone https://github.com/KJCYT/dsh-go-models-sync.git
    ```
 
+   不想克隆的话，也可以直接到 [Releases](https://github.com/KJCYT/dsh-go-models-sync/releases) 下载打包好的 `.tgz`。
+
 2. 在 DSH 中把它安装为 bundle：
    - 图形界面：打开 **Plugins → Add plugin**，选择克隆下来的 `dsh-go-models-sync` 目录（选择整个目录，不要在选中 zip 文件）。
-   - 或者让 DSH Agent 调用 `plugin_manager`：
+   - 或者让 DSH Agent 调用 `plugin_manager`，`target` 填克隆目录的绝对路径；如果用发布包，就填 `.tgz` 文件的绝对路径：
 
      ```json
      {"action":"install_bundle","target":"<克隆目录的绝对路径>"}
