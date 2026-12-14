@@ -1,0 +1,8 @@
+# dsh-go-models-sync bundle patch：OpenCode Go 套餐模型自动同步。
+#
+# 运行时注入（dev_inject_plugin）不需要本文件——injector 直接 ctx.loader.create
+# 加载包 main；此 patch 仅供把本插件作为 profile bundle 持久安装时使用
+# （合入 profile 的 cordis.patch.yml 或加入 dsh.profile.bundles 对应包的 install 列表）。
+- insert:
+    - id: go-models-sync
+      name: 'dsh-go-models-sync'

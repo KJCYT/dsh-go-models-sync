@@ -1,0 +1,60 @@
+{
+  "name": "dsh-go-models-sync",
+  "version": "0.4.2",
+  "description": "OpenCode Go 套餐模型同步 + 额度显示（DeepSeek Harness 插件）：拉取官方 /v1/models 与 models.dev 能力表，按 wire protocol 把网关全部在售模型分流写入 opencode-go-chat / opencode-go-messages / opencode-go-responses 三条托管 llm-pi-ai 路由（齐全，并复刻 pi-ai 目录已收录模型的 compat 与思考档位），写入真实上下文/输出上限与视觉输入；同时提供官方 /v1/usage 配额接口与 composer 下方额度条（5h 滚动 / 本周 / 本月）。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "author": "KJCYT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KJCYT/dsh-go-models-sync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KJCYT/dsh-go-models-sync/issues"
+  },
+  "homepage": "https://github.com/KJCYT/dsh-go-models-sync#readme",
+  "files": [
+    "lib",
+    "scripts",
+    "docs",
+    "cordis.patch.yml",
+    "dsh-go-models-sync.config.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "opencode",
+    "opencode-go"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  }
+}
