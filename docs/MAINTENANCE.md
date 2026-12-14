@@ -9,7 +9,7 @@ DSH 在安装和激活插件时检查 `package.json` 的 `engines.dsh`（如果�
 ```json
 {
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.4.0"
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
   }
 }
 ```

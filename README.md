@@ -15,7 +15,7 @@ OpenCode Go 套餐的 DeepSeek Harness 插件：**自动同步模型目录**，�
 ## 兼容性
 
 - 当前版本已在 **DeepSeek Harness 0.3.0-rc.2** 上运行验证（Web / Windows）。
-- `package.json` 通过 `engines.dsh` 声明：`>=0.2.1-rc.2 <0.4.0`。DSH 0.4.0 及以上会在安装或激活时以 `incompatible-version` 拒绝加载，避免把未经验证的插件直接带进新版本。
+- `package.json` 通过 `engines.dsh` 声明：`>=0.2.1-rc.2 <0.4.0-0`。DSH 0.4.0 及以上（包括 0.4.0 的预发布版）会在安装或激活时以 `incompatible-version` 拒绝加载，避免把未经验证的插件直接带进新版本。
 - 0.2.x 的兼容代码沿用自前几个版本；本次发布只在 0.3.0-rc.2 上重新验证。若你的 DSH 低于 0.2.1-rc.2，会在安装时被版本检查拦住，请先升级 DSH，或自行放宽 `engines.dsh` 并承担兼容风险。
 
 > 为什么还要保留 `engines.dsh`：插件依赖 DSH 的插件加载、`settings`、`llm-pi-ai`、`credentials`、`webServer` 以及浏览器端的 Slots / 模块加载器等接口。DSH 更新大版本时这些接口可能变化，声明版本范围可让版本不匹配时“明确拒绝加载”，而不是带病运行。详见 [docs/MAINTENANCE.md](docs/MAINTENANCE.md)。
